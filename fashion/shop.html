@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Jay Jay Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #e91e63;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e91e63;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            text-transform: uppercase;
+        }
+        
+        /* Shop Section */
+        .shop-section {
+            padding: 80px 0;
+        }
+        
+        .shop-container {
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #e91e63;
+        }
+        
+        .filter-group {
+            margin-bottom: 30px;
+        }
+        
+        .filter-group h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .filter-options {
+            list-style: none;
+        }
+        
+        .filter-options li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-options input {
+            margin-right: 10px;
+        }
+        
+        .filter-options label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .price-range {
+            margin-top: 10px;
+        }
+        
+        .price-range input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        /* Products Grid */
+        .products-container {
+            flex: 1;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .products-count {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .sort-dropdown {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e91e63;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+        
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .action-btn:hover {
+            background-color: #e91e63;
+            color: white;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            color: #e91e63;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .product-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .product-btn:hover {
+            background-color: #555;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+        
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: white;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .page-link:hover, .page-link.active {
+            background-color: #e91e63;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #e91e63;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #e91e63;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            color: white;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #e91e63;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* Mobile Responsiveness */
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 992px) {
+            .shop-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .page-header h1 {
+                font-size: 36px;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Jay Jay Fashion</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="new-arrivals.html">New Arrivals</a></li>
+                    <li><a href="sale.html">Sale</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1>Shop</h1>
+        </div>
+    </div>
+
+    <!-- Shop Section -->
+    <section class="shop-section">
+        <div class="container">
+            <div class="shop-container">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <h3>Filter Products</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <input type="checkbox" id="women">
+                                <label for="women">Women's Fashion</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="men">
+                                <label for="men">Men's Fashion</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="accessories">
+                                <label for="accessories">Accessories</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="shoes">
+                                <label for="shoes">Shoes</label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <input type="range" min="0" max="200" value="100" class="slider">
+                            <div class="price-values">
+                                <span>$0</span>
+                                <span>$200</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <input type="checkbox" id="xs">
+                                <label for="xs">XS</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="s">
+                                <label for="s">S</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="m">
+                                <label for="m">M</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="l">
+                                <label for="l">L</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="xl">
+                                <label for="xl">XL</label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Color</h4>
+                        <ul class="filter-options">
+                            <li>
+                                <input type="checkbox" id="black">
+                                <label for="black">Black</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="white">
+                                <label for="white">White</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="red">
+                                <label for="red">Red</label>
+                            </li>
+                            <li>
+                                <input type="checkbox" id="blue">
+                                <label for="blue">Blue</label>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn" style="width: 100%; padding: 12px; border: none; border-radius: 5px; background-color: #e91e63; color: white; font-weight: 600; cursor: pointer;">Apply Filters</button>
+                </div>
+                
+                <!-- Products Container -->
+                <div class="products-container">
+                    <div class="products-header">
+                        <div class="products-count">Showing 1-12 of 48 results</div>
+                        <select class="sort-dropdown">
+                            <option>Sort by Latest</option>
+                            <option>Sort by Popularity</option>
+                            <option>Sort by Price: Low to High</option>
+                            <option>Sort by Price: High to Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Summer Dress">
+                                <div class="product-badge">New</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Dresses</div>
+                                <h3 class="product-title">Summer Floral Dress</h3>
+                                <p class="product-price">$59.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Casual Shirt">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Shirts</div>
+                                <h3 class="product-title">Casual Denim Shirt</h3>
+                                <p class="product-price">$49.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1542271021-7eecb9035b9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=735&q=80" alt="Leather Jacket">
+                                <div class="product-badge">-20%</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Jackets</div>
+                                <h3 class="product-title">Classic Leather Jacket</h3>
+                                <p class="product-price">$129.99 <span style="text-decoration: line-through; color: #888; font-size: 14px;">$162.49</span></p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Sneakers">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Shoes</div>
+                                <h3 class="product-title">Sporty Sneakers</h3>
+                                <p class="product-price">$79.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d4f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Handbag">
+                                <div class="product-badge">New</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Accessories</div>
+                                <h3 class="product-title">Leather Handbag</h3>
+                                <p class="product-price">$89.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Jeans">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Jeans</div>
+                                <h3 class="product-title">Slim Fit Jeans</h3>
+                                <p class="product-price">$69.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842c27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Sunglasses">
+                                <div class="product-badge">-15%</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Accessories</div>
+                                <h3 class="product-title">Designer Sunglasses</h3>
+                                <p class="product-price">$59.99 <span style="text-decoration: line-through; color: #888; font-size: 14px;">$69.99</span></p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1525507113848-83454a972de0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Watch">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Accessories</div>
+                                <h3 class="product-title">Classic Watch</h3>
+                                <p class="product-price">$149.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1595476380544-8276b694d689?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Skirt">
+                                <div class="product-badge">New</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Skirts</div>
+                                <h3 class="product-title">Floral Midi Skirt</h3>
+                                <p class="product-price">$45.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="T-Shirt">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">T-Shirts</div>
+                                <h3 class="product-title">Graphic Print T-Shirt</h3>
+                                <p class="product-price">$29.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Heels">
+                                <div class="product-badge">-25%</div>
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Shoes</div>
+                                <h3 class="product-title">Elegant High Heels</h3>
+                                <p class="product-price">$74.99 <span style="text-decoration: line-through; color: #888; font-size: 14px;">$99.99</span></p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1514327291845-86a973dfd3b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Scarf">
+                                <div class="product-actions">
+                                    <div class="action-btn">
+                                        <i class="far fa-heart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="action-btn">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-category">Accessories</div>
+                                <h3 class="product-title">Silk Scarf</h3>
+                                <p class="product-price">$39.99</p>
+                                <a href="#" class="product-btn">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="page-link active">1</a>
+                        <a href="#" class="page-link">2</a>
+                        <a href="#" class="page-link">3</a>
+                        <a href="#" class="page-link">4</a>
+                        <a href="#" class="page-link">Next</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Jay Jay Fashion</h3>
+                    <p>Bringing you the latest in fashion trends and styles since 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion St, New York, NY</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@jayjayfashion.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Jay Jay Fashion. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
